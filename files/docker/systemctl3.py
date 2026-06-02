@@ -3961,7 +3961,7 @@ class Systemctl:
                 logg.info(" pre-start %s", shell_cmd(newcmd))
                 forkpid = os.fork()
                 if not forkpid:
-                    self.execve_from(conf, newcmd, env) # pragma: no cover
+                    self.execve_from(conf, newcmd, env, exe.nouser) # pragma: no cover
                 run = subprocess_waitpid(forkpid)
                 logg.debug(" pre-start done (%s) <-%s>",
                            run.returncode or "OK", run.signal or "")
@@ -4262,7 +4262,7 @@ class Systemctl:
                 logg.info("%s pre-start %s", runs, shell_cmd(newcmd))
                 forkpid = os.fork()
                 if not forkpid:
-                    self.execve_from(conf, newcmd, env) # pragma: no cover
+                    self.execve_from(conf, newcmd, env, exe.nouser) # pragma: no cover
                 run = subprocess_waitpid(forkpid)
                 logg.debug("%s pre-start done (%s) <-%s>", runs,
                            run.returncode or "OK", run.signal or "")
@@ -4453,15 +4453,19 @@ class Systemctl:
             os.dup2(std.out.fileno(), sys.stdout.fileno())
             os.dup2(std.err.fileno(), sys.stderr.fileno())
         # implicit: std.inp.close(), std.out.close(), std.err.close()
-    def execve_from(self, conf: SystemctlConf, cmd: List[str], env: Dict[str, str]) -> NoReturn:
+    def execve_from(self, conf: SystemctlConf, cmd: List[str], env: Dict[str, str], full_priv: Bool = False) -> NoReturn:
         """ this code is commonly run in a child process // returns exit-code"""
         runs = conf.get(Service, "Type", "simple").lower()
         # logg.debug("%s process for %s => %s", runs, strE(conf.name()), strQ(conf.filename()))
         self.dup2_journal_log(conf)
         cmd_args: List[Union[str, bytes]] = []
         #
-        runuser = self.unitfiles.get_User(conf)
-        rungroup = self.unitfiles.get_Group(conf)
+        if full_priv:
+            runuser = "root"
+            rungroup = "root"
+        else:
+            runuser = self.unitfiles.get_User(conf)
+            rungroup = self.unitfiles.get_Group(conf)
         xgroups = self.unitfiles.get_SupplementaryGroups(conf)
         envs = shutil_setuid(runuser, rungroup, xgroups)
         badpath = self.chdir_workingdir(conf) # some dirs need setuid before
