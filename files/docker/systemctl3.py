@@ -64,7 +64,7 @@ NOT_ACTIVE: int = 2      # FOUND_INACTIVE
 NOT_FOUND: int = 4       # FOUND_UNKNOWN
 
 # defaults for options
-_extra_vars: List[str] = []
+_extra_vars: list[str] = []
 _force: bool = False
 _full: bool = False
 _log_lines = 0
@@ -78,10 +78,10 @@ _quiet: bool = False
 _root: str = NIX
 _show_all: int = 0
 _user_mode: bool = False
-_only_what: List[str] = []
-_only_type: List[str] = []
-_only_state: List[str] = []
-_only_property: List[str] = []
+_only_what: list[str] = []
+_only_type: list[str] = []
+_only_state: list[str] = []
+_only_property: list[str] = []
 LOG_BUFSIZE = 8192
 FORCE_IPV4 = False
 FORCE_IPV6 = False
@@ -91,7 +91,7 @@ EXIT_NO_PROCS_LEFT = 1
 EXIT_NO_SERVICES_LEFT = 2
 
 # common default paths
-_system_folders: List[str] = [
+_system_folders: list[str] = [
     "/etc/systemd/system",
     "/run/systemd/system",
     "/var/run/systemd/system",
@@ -99,7 +99,7 @@ _system_folders: List[str] = [
     "/usr/lib/systemd/system",
     "/lib/systemd/system",
 ]
-_user_folders: List[str] = [
+_user_folders: list[str] = [
     "{XDG_CONFIG_HOME}/systemd/user",
     "/etc/systemd/user",
     "{XDG_RUNTIME_DIR}/systemd/user",
@@ -115,7 +115,7 @@ _init_folders = [
     "/run/init.d",
     "/var/run/init.d",
 ]
-_preset_folders: List[str] = [
+_preset_folders: list[str] = [
     "/etc/systemd/system-preset",
     "/run/systemd/system-preset",
     "/var/run/systemd/system-preset",
@@ -156,7 +156,7 @@ DefaultStartLimitBurst: int = 5        # official value
 InitLoopSleep: int = 5
 MaxLockWait: int = 0 # equals DefaultMaximumTimeout
 DefaultPath: str = "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
-ResetLocale: List[str] = ["LANG", "LANGUAGE", "LC_CTYPE", "LC_NUMERIC", "LC_TIME", "LC_COLLATE", "LC_MONETARY",
+ResetLocale: list[str] = ["LANG", "LANGUAGE", "LC_CTYPE", "LC_NUMERIC", "LC_TIME", "LC_COLLATE", "LC_MONETARY",
                "LC_MESSAGES", "LC_PAPER", "LC_NAME", "LC_ADDRESS", "LC_TELEPHONE", "LC_MEASUREMENT",
                "LC_IDENTIFICATION", "LC_ALL"]
 LocaleConf="/etc/locale.conf"
@@ -195,18 +195,18 @@ _journal_log_folder: str = "{LOG}/journal"
 SYSTEMCTL_DEBUG_LOG: str = "{LOG}/systemctl.debug.log"
 SYSTEMCTL_EXTRA_LOG: str = "{LOG}/systemctl.log"
 
-_default_targets: List[str] = ["poweroff.target", "rescue.target", "sysinit.target", "basic.target", "multi-user.target", "graphical.target", "reboot.target"]
-_feature_targets: List[str] = ["network.target", "remote-fs.target", "local-fs.target", "timers.target", "nfs-client.target"]
-_all_common_targets: List[str] = ["default.target"] + _default_targets + _feature_targets
+_default_targets: list[str] = ["poweroff.target", "rescue.target", "sysinit.target", "basic.target", "multi-user.target", "graphical.target", "reboot.target"]
+_feature_targets: list[str] = ["network.target", "remote-fs.target", "local-fs.target", "timers.target", "nfs-client.target"]
+_all_common_targets: list[str] = ["default.target"] + _default_targets + _feature_targets
 
 # inside a docker we pretend the following
-_all_common_enabled: List[str] = ["default.target", "multi-user.target", "remote-fs.target"]
-_all_common_disabled: List[str] = ["graphical.target", "resue.target", "nfs-client.target"]
+_all_common_enabled: list[str] = ["default.target", "multi-user.target", "remote-fs.target"]
+_all_common_disabled: list[str] = ["graphical.target", "resue.target", "nfs-client.target"]
 
 target_requires = {"graphical.target": "multi-user.target", "multi-user.target": "basic.target", "basic.target": "sockets.target"}
 target_alias = {"default.target": "multi-user.target", "timers.target": "sockets.target", "network.target": "basic.target"}
 
-_runlevel_mappings: Dict[str, str] = {} # the official list
+_runlevel_mappings: dict[str, str] = {} # the official list
 _runlevel_mappings["0"] = "poweroff.target"
 _runlevel_mappings["1"] = "rescue.target"
 _runlevel_mappings["2"] = "multi-user.target"
@@ -215,7 +215,7 @@ _runlevel_mappings["4"] = "multi-user.target"
 _runlevel_mappings["5"] = "graphical.target"
 _runlevel_mappings["6"] = "reboot.target"
 
-_sysv_mappings: Dict[str, str] = {} # by rule of thumb
+_sysv_mappings: dict[str, str] = {} # by rule of thumb
 _sysv_mappings["$local_fs"] = "local-fs.target"
 _sysv_mappings["$network"] = "network.target"
 _sysv_mappings["$remote_fs"] = "remote-fs.target"
@@ -264,7 +264,7 @@ def strQ(part: Union[str, int, None]) -> str:
     if isinstance(part, int):
         return str(part)
     return "'%s'" % part
-def shell_cmd(cmd: List[str]) -> str:
+def shell_cmd(cmd: list[str]) -> str:
     return " ".join([strQ(part) for part in cmd])
 def to_intN(value: Optional[str], default: Optional[int] = None) -> Optional[int]:
     if not value:
@@ -278,7 +278,7 @@ def to_int(value: Union[str, int], default: int = 0) -> int:
         return int(value)
     except (ValueError, TypeError):
         return default
-def to_list(value: Union[str, List[str], Tuple[str], Tuple[str, ...], None]) -> List[str]:
+def to_list(value: Union[str, list[str], tuple[str], tuple[str, ...], None]) -> list[str]:
     if not value:
         return []
     if isinstance(value, list):
@@ -286,7 +286,7 @@ def to_list(value: Union[str, List[str], Tuple[str], Tuple[str, ...], None]) -> 
     if isinstance(value, tuple):
         return list(value)
     return str(value or "").split(",")
-def wordlist(value: Iterable[str]) -> List[str]:
+def wordlist(value: Iterable[str]) -> list[str]:
     return list(_wordlist(value))
 def _wordlist(value: Iterable[str]) -> Iterator[str]:
     for val in value:
@@ -297,7 +297,7 @@ def _wordlist(value: Iterable[str]) -> Iterator[str]:
             if not name:
                 continue
             yield name
-def commalist(value: Iterable[str]) -> List[str]:
+def commalist(value: Iterable[str]) -> list[str]:
     return list(_commalist(value))
 def _commalist(value: Iterable[str]) -> Iterator[str]:
     for val in value:
@@ -384,7 +384,7 @@ def path_replace_extension(path: str, old: str, new: str) -> str:
     if path.endswith(old):
         path = path[:-len(old)]
     return path + new
-def get_exist_path(paths: List[str]) -> Optional[str]:
+def get_exist_path(paths: list[str]) -> Optional[str]:
     for p in paths:
         if os.path.exists(p):
             return p
@@ -525,7 +525,7 @@ def shutil_fchown(fileno: int, user: Optional[str], group: Optional[str]) -> Non
         if group:
             gid = grp.getgrnam(group).gr_gid
         os.fchown(fileno, uid, gid)
-def shutil_setuid(user: Optional[str] = None, group: Optional[str] = None, xgroups: Optional[List[str]] = None) -> Dict[str, str]:
+def shutil_setuid(user: Optional[str] = None, group: Optional[str] = None, xgroups: Optional[list[str]] = None) -> dict[str, str]:
     """ set fork-child uid/gid (returns pw-info env-settings)"""
     if group:
         gid = grp.getgrnam(group).gr_gid
@@ -640,7 +640,7 @@ def get_unit_type(module: str) -> Optional[str]:
         return ext[1:] # atleast 5 characters
     return None
 
-def checkprefix(cmd: str) -> Tuple[str, str]:
+def checkprefix(cmd: str) -> tuple[str, str]:
     prefix = ""
     for i, c in enumerate(cmd):
         if c in "-+!@:|":
@@ -656,7 +656,7 @@ class ExecMode(NamedTuple):
     nouser: bool
     noexpand: bool
     argv0: bool
-def exec_path(cmd: str) -> Tuple[ExecMode, str]:
+def exec_path(cmd: str) -> tuple[ExecMode, str]:
     """ Hint: exec_path values are usually not moved by --root (while load_path are)"""
     prefix, newcmd = checkprefix(cmd)
     check = "-" not in prefix
@@ -668,7 +668,7 @@ def exec_path(cmd: str) -> Tuple[ExecMode, str]:
 class LoadMode(NamedTuple):
     mode: str
     check: bool
-def load_path(ref: str) -> Tuple[LoadMode, str]:
+def load_path(ref: str) -> tuple[LoadMode, str]:
     """ Hint: load_path values are usually moved by --root (while exec_path are not)"""
     prefix, filename = "", ref
     while filename.startswith("-"):
@@ -684,30 +684,30 @@ def ignore_signals_and_raise_keyboard_interrupt(signame: str) -> None:
     signal.signal(signal.SIGINT, signal.SIG_IGN)
     raise KeyboardInterrupt(signame)
 
-_default_dict_type: Type[Dict[str, List[str]]] = collections.OrderedDict
-_default_conf_type: Type[Dict[str, Dict[str, List[str]]]] = collections.OrderedDict
+_default_dict_type: Type[dict[str, list[str]]] = collections.OrderedDict
+_default_conf_type: Type[dict[str, dict[str, list[str]]]] = collections.OrderedDict
 
 class SystemctlConfData:
     """ A *.service files has a structure similar to an *.ini file so
         that data is structured in sections and values. Actually the
         values are lists - the raw data is in .getlist(). Otherwise
         .get() will return the first line that was encountered. """
-    _defaults: Dict[str, str]
-    _conf_type: Type[Dict[str, Dict[str, List[str]]]]
-    _dict_type: Type[Dict[str, List[str]]]
+    _defaults: dict[str, str]
+    _conf_type: Type[dict[str, dict[str, list[str]]]]
+    _dict_type: Type[dict[str, list[str]]]
     _allow_no_value: bool
-    _conf: Dict[str, Dict[str, List[str]]]
-    _files: List[str]
-    def __init__(self, defaults: Optional[Dict[str, str]] = None, dict_type: Optional[Type[Dict[str, List[str]]]] = None, conf_type: Optional[Type[Dict[str, Dict[str, List[str]]]]] = None, allow_no_value: bool = False) -> None:
+    _conf: dict[str, dict[str, list[str]]]
+    _files: list[str]
+    def __init__(self, defaults: Optional[dict[str, str]] = None, dict_type: Optional[Type[dict[str, list[str]]]] = None, conf_type: Optional[Type[dict[str, dict[str, list[str]]]]] = None, allow_no_value: bool = False) -> None:
         self._defaults = defaults or {}
         self._conf_type = conf_type or _default_conf_type
         self._dict_type = dict_type or _default_dict_type
         self._allow_no_value = allow_no_value
         self._conf = self._conf_type()
         self._files = []
-    def defaults(self) -> Dict[str, str]:
+    def defaults(self) -> dict[str, str]:
         return self._defaults
-    def sections(self) -> List[str]:
+    def sections(self) -> list[str]:
         return list(self._conf.keys())
     def add_section(self, section: str) -> None:
         if section not in self._conf:
@@ -755,7 +755,7 @@ class SystemctlConfData:
                 return None
             raise AttributeError(F"option {option} in {section} is None")
         return self._conf[section][option][0] # the first line in the list of configs
-    def getlist(self, section: str, option: str, default: Optional[List[str]] = None, allow_no_value: bool = False) -> List[str]:
+    def getlist(self, section: str, option: str, default: Optional[list[str]] = None, allow_no_value: bool = False) -> list[str]:
         allow_no_value = allow_no_value or self._allow_no_value
         if section not in self._conf:
             if default is not None:
@@ -772,7 +772,7 @@ class SystemctlConfData:
                 return []
             raise AttributeError(F"option {option} in {section} does not exist")
         return self._conf[section][option] # returns a list, possibly empty
-    def filenames(self) -> List[str]:
+    def filenames(self) -> list[str]:
         return self._files
 
 class SystemctlConfigParser(SystemctlConfData):
@@ -904,12 +904,12 @@ UnitConfParser = SystemctlConfigParser
 class SystemctlConf:
     """ status of loaded *.service descriptors (and other unit files) from the system environment """
     data: SystemctlConfData
-    env: Dict[str, str]
-    status: Optional[Dict[str, str]]
+    env: dict[str, str]
+    status: Optional[dict[str, str]]
     masked: Optional[str]
     module: Optional[str]
     nonloaded_path: str
-    drop_in_files: Dict[str, str]
+    drop_in_files: dict[str, str]
     _root: str
     _user_mode: bool
     def __init__(self, data: SystemctlConfData, module: Optional[str] = None) -> None:
@@ -937,7 +937,7 @@ class SystemctlConf:
         if files:
             return files[0]
         return None
-    def overrides(self) -> List[str]:
+    def overrides(self) -> list[str]:
         """ drop-in files are loaded alphabetically by name, not by full path """
         return [self.drop_in_files[name] for name in sorted(self.drop_in_files)]
     def name(self) -> str:
@@ -951,7 +951,7 @@ class SystemctlConf:
         return self.data.set(section, name, value)
     def get(self, section: str, name: str, default: Optional[str], allow_no_value: bool = False) -> str:
         return self.data.getstr(section, name, default, allow_no_value)
-    def getlist(self, section: str, name: str, default: Optional[List[str]] = None, allow_no_value: bool = False) -> List[str]:
+    def getlist(self, section: str, name: str, default: Optional[list[str]] = None, allow_no_value: bool = False) -> list[str]:
         return self.data.getlist(section, name, default or [], allow_no_value)
     def getbool(self, section: str, name: str, default: Optional[str] = None) -> bool:
         value = self.data.get(section, name, default or "no")
@@ -985,8 +985,8 @@ class SystemctlSocket:
 
 class PresetFile:
     """ scanning *.preset files to adjust the *.service default status """
-    _files: List[str]
-    _lines: List[str]
+    _files: list[str]
+    _lines: list[str]
     def __init__(self) -> None:
         self._files = []
         self._lines = []
@@ -1082,7 +1082,7 @@ class SystemctlWaitPID(NamedTuple):
     returncode: Optional[int]
     signal: int
 
-def must_have_failed(waitpid: SystemctlWaitPID, cmd: List[str]) -> SystemctlWaitPID:
+def must_have_failed(waitpid: SystemctlWaitPID, cmd: list[str]) -> SystemctlWaitPID:
     # found to be needed on ubuntu:16.04 to match test result from ubuntu:18.04 and other distros
     # .... I have tracked it down that python's os.waitpid() returns an exitcode==0 even when the
     # .... underlying process has actually failed with an exitcode<>0. It is unknown where that
@@ -1205,8 +1205,8 @@ def seconds_to_time(seconds: float) -> str:
     else:
         return "%ss" % (secs)
 
-def getBefore(conf: SystemctlConf) -> List[str]:
-    result: List[str] = []
+def getBefore(conf: SystemctlConf) -> list[str]:
+    result: list[str] = []
     beforelist = conf.getlist(Unit, "Before", [])
     for befores in beforelist:
         for before in befores.split(" "):
@@ -1215,8 +1215,8 @@ def getBefore(conf: SystemctlConf) -> List[str]:
                 result.append(name)
     return result
 
-def getAfter(conf: SystemctlConf) -> List[str]:
-    result: List[str] = []
+def getAfter(conf: SystemctlConf) -> list[str]:
+    result: list[str] = []
     afterlist = conf.getlist(Unit, "After", [])
     for afters in afterlist:
         for after in afters.split(" "):
@@ -1246,7 +1246,7 @@ def compareAfter(confA: SystemctlConf, confB: SystemctlConf) -> int:
             return -1
     return 0
 
-def conf_sortedAfter(conflist: Iterable[SystemctlConf], cmp: Callable[[SystemctlConf, SystemctlConf], int] = compareAfter) -> List[SystemctlConf]:
+def conf_sortedAfter(conflist: Iterable[SystemctlConf], cmp: Callable[[SystemctlConf, SystemctlConf], int] = compareAfter) -> list[SystemctlConf]:
     # the normal sorted() does only look at two items
     # so if "A after C" and a list [A, B, C] then
     # it will see "A = B" and "B = C" assuming that
@@ -1292,7 +1292,7 @@ def conf_sortedAfter(conflist: Iterable[SystemctlConf], cmp: Callable[[Systemctl
         logg.log(DEBUG_AFTER, "[%s] %s", item.rank, item.conf.name())
     return [item.conf for item in sortedlist]
 
-def read_env_file(filename: str, root: Optional[str] = NIX) -> Iterator[Tuple[str, str]]:
+def read_env_file(filename: str, root: Optional[str] = NIX) -> Iterator[tuple[str, str]]:
     try:
         with open(os_path(root, filename)) as f:
             for real_line in f:
@@ -1319,17 +1319,17 @@ class SystemctlUnitFiles:
     _root: str
     _user_mode: bool
     _user_getlogin: str
-    _extra_vars: List[str]
+    _extra_vars: list[str]
     _SYSTEMD_UNIT_PATH: Optional[str]
     _SYSTEMD_SYSVINIT_PATH: Optional[str]
     _SYSTEMD_PRESET_PATH: Optional[str]
     _loaded_unit_files: float
     _loaded_sysv_files: float
-    _loaded_sysv_conf: Dict[str, SystemctlConf]
-    _loaded_unit_conf: Dict[str, SystemctlConf]
-    _file_for_sysv: Dict[str, str]
-    _file_for_unit: Dict[str, str]
-    _preset_file_list: Optional[Dict[str, PresetFile]]
+    _loaded_sysv_conf: dict[str, SystemctlConf]
+    _loaded_unit_conf: dict[str, SystemctlConf]
+    _file_for_sysv: dict[str, str]
+    _file_for_unit: dict[str, str]
+    _preset_file_list: Optional[dict[str, PresetFile]]
     def __init__(self, root: str = NIX) -> None:
         self._root = root or _root
         self._user_mode = _user_mode
@@ -1417,7 +1417,7 @@ class SystemctlUnitFiles:
         if TRUE:
             for folder in self.system_folders():
                 yield folder
-    def scan_unit_files(self, reload: bool = False) -> List[str]: # -> [ unit-names,... ]
+    def scan_unit_files(self, reload: bool = False) -> list[str]: # -> [ unit-names,... ]
         """ reads all unit files, returns the first filename for the unit given """
         if not self._loaded_unit_files or reload:
             self._loaded_unit_files = time.time()
@@ -1435,7 +1435,7 @@ class SystemctlUnitFiles:
                     found = self.add_unit_file(name, path)
             logg.debug("found %s unit files", found)
         return list(self._file_for_unit.keys())
-    def scan_sysv_files(self, reload: bool = False) -> List[str]: # -> [ unit-names,... ]
+    def scan_sysv_files(self, reload: bool = False) -> list[str]: # -> [ unit-names,... ]
         """ reads all init.d files, returns the first filename when unit is a '.service' """
         if not self._loaded_sysv_files or reload:
             self._loaded_sysv_files = time.time()
@@ -1521,9 +1521,9 @@ class SystemctlUnitFiles:
             logg.debug("%s with User=%s >> accept", strQ(conf.filename()), user)
             return False
         return True
-    def find_drop_in_files(self, unit: str) -> Dict[str, str]:
+    def find_drop_in_files(self, unit: str) -> dict[str, str]:
         """ search for some.service.d/extra.conf files """
-        result: Dict[str, str] = {}
+        result: dict[str, str] = {}
         basename_d = unit + ".d"
         for folder in self.unit_file_folders():
             if not folder:
@@ -1561,7 +1561,7 @@ class SystemctlUnitFiles:
         masked = None
         if os.path.islink(path) and os.readlink(path).startswith("/dev"):
             masked = os.readlink(path)
-        drop_in_files: Dict[str, str] = {}
+        drop_in_files: dict[str, str] = {}
         data = UnitConfParser()
         if not masked:
             data.read_unit_file(path)
@@ -1621,7 +1621,7 @@ class SystemctlUnitFiles:
         if conf is not None:
             return conf
         return self.default_conf(module)
-    def match_unit_templates(self, modules: Optional[List[str]] = None) -> Iterable[str]: # -> generate[ unit ]
+    def match_unit_templates(self, modules: Optional[list[str]] = None) -> Iterable[str]: # -> generate[ unit ]
         """ make a file glob on all known template units (systemd areas).
             It returns no modules (!!) if no modules pattern were given.
             The module string should contain an instance name already. """
@@ -1639,7 +1639,7 @@ class SystemctlUnitFiles:
                 module_unit = parse_unit(module)
                 if service_unit.prefix == module_unit.prefix:
                     yield "%s@%s.%s" % (service_unit.prefix, module_unit.instance, service_unit.suffix)
-    def match_unit_files(self, modules: Optional[List[str]] = None) -> Iterable[str]: # -> generate[ unit ]
+    def match_unit_files(self, modules: Optional[list[str]] = None) -> Iterable[str]: # -> generate[ unit ]
         """ make a file glob on all known units (systemd areas).
             It returns all modules if no modules pattern were given.
             Also a single string as one module pattern may be given. """
@@ -1655,7 +1655,7 @@ class SystemctlUnitFiles:
                 yield item
             elif [module for module in modules if module+suffix == item]:
                 yield item
-    def match_sysv_files(self, modules: Optional[List[str]] = None) -> Iterable[str]: # -> generate[ unit ]
+    def match_sysv_files(self, modules: Optional[list[str]] = None) -> Iterable[str]: # -> generate[ unit ]
         """ make a file glob on all known units (sysv areas).
             It returns all modules if no modules pattern were given.
             Also a single string as one module pattern may be given. """
@@ -1669,12 +1669,12 @@ class SystemctlUnitFiles:
                 yield item
             elif [module for module in modules if module+suffix == item]:
                 yield item
-    def match_units(self, modules: Optional[List[str]] = None) -> List[str]: # -> [ units,.. ]
+    def match_units(self, modules: Optional[list[str]] = None) -> list[str]: # -> [ units,.. ]
         """ Helper for about any command with multiple units which can
             actually be glob patterns on their respective unit name.
             It returns all modules if no modules pattern were given.
             Also a single string as one module pattern may be given. """
-        found: List[str] = []
+        found: list[str] = []
         for unit in self.match_unit_files(modules):
             if unit not in found:
                 found.append(unit)
@@ -1685,16 +1685,16 @@ class SystemctlUnitFiles:
             if unit not in found:
                 found.append(unit)
         return found
-    def list_all(self) -> List[Tuple[str, str, str]]:
+    def list_all(self) -> list[tuple[str, str, str]]:
         """ the basic loading state of all units """
         self.unit_file() # scan all
-        result: List[Tuple[str, str, str]] = []
+        result: list[tuple[str, str, str]] = []
         for name, value in self._file_for_unit.items():
             result += [(name, "Unit", value)]
         for name, value in self._file_for_sysv.items():
             result += [(name, "SysV", value)]
         return result
-    def each_target_file(self) -> Iterable[Tuple[str, str]]:
+    def each_target_file(self) -> Iterable[tuple[str, str]]:
         folders = self.system_folders()
         if self.user_mode():
             folders = self.user_folders()
@@ -1717,7 +1717,7 @@ class SystemctlUnitFiles:
         elif module in target_alias:
             target_conf.set(Unit, "Requires", target_alias[module])
         return target_conf
-    def get_target_list(self, module: str) -> List[str]:
+    def get_target_list(self, module: str) -> list[str]:
         """ the Requires= in target units are only accepted if known """
         target = module
         if "." not in target:
@@ -1732,7 +1732,7 @@ class SystemctlUnitFiles:
             requires = target_requires[requires]
         logg.debug("the [%s] requires %s", module, targets)
         return targets
-    def get_InstallTargets(self, conf: SystemctlConf, section: str = Install, default: Optional[str] = None) -> List[str]:
+    def get_InstallTargets(self, conf: SystemctlConf, section: str = Install, default: Optional[str] = None) -> list[str]:
         if not conf:
             return [default] if default else []
         targets = wordlist(conf.getlist(section, "WantedBy", [], True))
@@ -1808,9 +1808,9 @@ class SystemctlUnitFiles:
         return self.expand_special(conf.get(section, "User", default or ""), conf)
     def get_Group(self, conf: SystemctlConf, section: str = Service, default: Optional[str] = None) -> Optional[str]:
         return self.expand_special(conf.get(section, "Group", default or ""), conf)
-    def get_SupplementaryGroups(self, conf: SystemctlConf, section: str = Service, default: Optional[List[str]] = None) -> List[str]:
+    def get_SupplementaryGroups(self, conf: SystemctlConf, section: str = Service, default: Optional[list[str]] = None) -> list[str]:
         return self.expand_list(conf.getlist(section, "SupplementaryGroups", default or []), conf)
-    def expand_list(self, group_lines: List[str], conf: SystemctlConf) -> List[str]:
+    def expand_list(self, group_lines: list[str], conf: SystemctlConf) -> list[str]:
         result = []
         for line in group_lines:
             for item in line.split():
@@ -1825,7 +1825,7 @@ class SystemctlUnitFiles:
             return unit_name_unescape(arg)
         def yy(arg: str) -> str:
             return arg
-        def get_confs(conf: SystemctlConf) -> Dict[str, str]:
+        def get_confs(conf: SystemctlConf) -> dict[str, str]:
             confs={"%": "%"}
             if conf is None: # pragma: no cover (is never null)
                 return confs
@@ -1883,9 +1883,9 @@ class SystemctlUnitFiles:
             result = re.sub("[%](.)", lambda m: get_conf1(m), cmd)
             logg.log(DEBUG_EXPAND, "expanded => %s", result)
         return result
-    def extra_vars(self) -> List[str]:
+    def extra_vars(self) -> list[str]:
         return self._extra_vars # from command line
-    def get_env(self, conf: SystemctlConf) -> Dict[str, str]:
+    def get_env(self, conf: SystemctlConf) -> dict[str, str]:
         env = os.environ.copy()
         for env_part in conf.getlist(Service, "Environment", []):
             for name, value in self.read_env_part(self.expand_special(env_part, conf)):
@@ -1904,7 +1904,7 @@ class SystemctlUnitFiles:
                     logg.log(INFO_EXPAND, "override %s=%s", name, value)
                     env[name] = value # a '$word' is not special here
         return env
-    def expand_env(self, cmd: str, env: Dict[str, str]) -> str:
+    def expand_env(self, cmd: str, env: dict[str, str]) -> str:
         def get_env1(m: Match[str]) -> str:
             name = m.group(1)
             if name in env:
@@ -1929,7 +1929,7 @@ class SystemctlUnitFiles:
             expanded = new_text
         logg.error("shell variable expansion exceeded maxdepth %s", maxdepth)
         return expanded
-    def read_env_file(self, env_file: str) -> Iterable[Tuple[str, str]]: # -> generate[ (name,value) ]
+    def read_env_file(self, env_file: str) -> Iterable[tuple[str, str]]: # -> generate[ (name,value) ]
         """ EnvironmentFile=<name> is being scanned """
         mode, env_file = load_path(env_file)
         real_file = self.os_path(env_file)
@@ -1941,7 +1941,7 @@ class SystemctlUnitFiles:
             return
         for name, value in read_env_file(env_file, self._root):
             yield name, value
-    def read_env_part(self, env_part: str) -> Iterable[Tuple[str, str]]: # -> generate[ (name, value) ]
+    def read_env_part(self, env_part: str) -> Iterable[tuple[str, str]]: # -> generate[ (name, value) ]
         """ Environment=<name>=<value> is being scanned """
         # systemd Environment= spec says it is a space-separated list of
         # assignments. In order to use a space or an equals sign in a value
@@ -1959,11 +1959,11 @@ class SystemctlUnitFiles:
                     yield name, value
         except OSError as e:
             logg.log(INFO_EXPAND, "while reading %s >> %s", env_part, e)
-    def get_dependencies_unit(self, unit: str, styles: Optional[List[str]] = None) -> Dict[str, str]:
+    def get_dependencies_unit(self, unit: str, styles: Optional[list[str]] = None) -> dict[str, str]:
         styles = styles or ["Requires", "Wants", "Requisite", "BindsTo", "PartOf", "ConsistsOf",
                             ".requires", ".wants", "PropagateReloadTo", "Conflicts", ]
         conf = self.get_conf(unit)
-        deps: Dict[str, str] = {}
+        deps: dict[str, str] = {}
         for style in styles:
             if style.startswith("."):
                 for folder in self.unit_file_folders():
@@ -1980,15 +1980,15 @@ class SystemctlUnitFiles:
                     for required in requirelist.strip().split(" "):
                         deps[required.strip()] = style
         return deps
-    def get_required_dependencies(self, unit: str, styles: Optional[List[str]] = None) -> Dict[str, str]:
+    def get_required_dependencies(self, unit: str, styles: Optional[list[str]] = None) -> dict[str, str]:
         styles = styles or ["Requires", "Wants", "Requisite", "BindsTo",
                             ".requires", ".wants"]
         return self.get_dependencies_unit(unit, styles)
-    def get_start_dependencies(self, unit: str, styles: Optional[List[str]] = None) -> Dict[str, List[str]]: # pragma: no cover
+    def get_start_dependencies(self, unit: str, styles: Optional[list[str]] = None) -> dict[str, list[str]]: # pragma: no cover
         """ the list of services to be started as well / TODO: unused """
         styles = styles or ["Requires", "Wants", "Requisite", "BindsTo", "PartOf", "ConsistsOf",
                             ".requires", ".wants"]
-        deps: Dict[str, List[str]] = {}
+        deps: dict[str, list[str]] = {}
         unit_deps = self.get_dependencies_unit(unit)
         for dep_unit, dep_style in unit_deps.items():
             if dep_style in styles:
@@ -2006,7 +2006,7 @@ class SystemctlUnitFiles:
                         else:
                             deps[dep] = [style]
         return deps
-    def sorted_after(self, unitlist: List[str]) -> List[str]:
+    def sorted_after(self, unitlist: list[str]) -> list[str]:
         """ get correct start order for the unit list (ignoring masked units) """
         conflist = [self.get_conf(unit) for unit in unitlist]
         if TRUE:
@@ -2023,9 +2023,9 @@ class SystemctlUnitFiles:
         return self._list_dependencies(unit, "", indent)
     def list_all_dependencies(self, unit: str, indent: Optional[str] = None) -> Iterable[str]:
         return self._list_dependencies(unit, "notloaded+restrict", indent)
-    def _list_dependencies(self, unit: str, show: str = NIX, indent: Optional[str] = None, mark: Optional[str] = None, loop: Optional[List[str]] =  None) -> Iterable[str]:
+    def _list_dependencies(self, unit: str, show: str = NIX, indent: Optional[str] = None, mark: Optional[str] = None, loop: Optional[list[str]] =  None) -> Iterable[str]:
         loop = loop if loop else []
-        mapping: Dict[str, str] = {}
+        mapping: dict[str, str] = {}
         mapping["Requires"] = "required to start"
         mapping["Wants"] = "wanted to start"
         mapping["Requisite"] = "required started"
@@ -2065,9 +2065,9 @@ class SystemctlUnitFiles:
                             ".requires", ".wants"]
                 for line in self._list_dependencies(dep, show, new_indent, new_mark, new_loop):
                     yield line
-    def list_start_dependencies_units(self, units: List[str]) -> List[Tuple[str, str]]:
-        unit_order: List[str] = []
-        deps: Dict[str, List[str]] = {}
+    def list_start_dependencies_units(self, units: list[str]) -> list[tuple[str, str]]:
+        unit_order: list[str] = []
+        deps: dict[str, list[str]] = {}
         for unit in units:
             unit_order.append(unit)
             # unit_deps = self.get_start_dependencies(unit) # TODO
@@ -2080,7 +2080,7 @@ class SystemctlUnitFiles:
                             deps[dep_unit].append(dep_style)
                     else:
                         deps[dep_unit] = [dep_style]
-        deps_conf: List[SystemctlConf] = []
+        deps_conf: list[SystemctlConf] = []
         for dep in deps:
             if dep in unit_order:
                 continue
@@ -2092,13 +2092,13 @@ class SystemctlUnitFiles:
             conf = self.get_conf(unit)
             if conf.is_loaded():
                 deps_conf.append(conf)
-        result: List[Tuple[str, str]] = []
+        result: list[tuple[str, str]] = []
         sortlist = conf_sortedAfter(deps_conf)
         for item in sortlist:
             line = (item.name(), "(%s)" % (" ".join(deps[item.name()])))
             result.append(line)
         return result
-    def load_preset_files(self, *modules: str) -> List[str]: # -> [ preset-file-names,... ]
+    def load_preset_files(self, *modules: str) -> list[str]: # -> [ preset-file-names,... ]
         """ reads all preset files, returns the scanned files """
         if self._preset_file_list is None:
             self._preset_file_list = {}
@@ -2131,8 +2131,8 @@ class SystemctlUnitFiles:
             if status:
                 return status
         return None
-    def check_env_conditions(self, conf: SystemctlConf, section: str = Unit, warning: int = logging.WARNING) -> List[str]:
-        problems: List[str] = []
+    def check_env_conditions(self, conf: SystemctlConf, section: str = Unit, warning: int = logging.WARNING) -> list[str]:
+        problems: list[str] = []
         unit = conf.name()
         for spec in ["ConditionEnvironment", "AssertEnvironment"]:
             warn = logging.ERROR if "Assert" in spec else warning
@@ -2163,8 +2163,8 @@ class SystemctlUnitFiles:
                         logg.log(warn, "%s: %s - $%s wrong value - want '%s' have '%s'", unit, spec, name, wantvalue, value)
                         problems += [spec]
         return problems
-    def check_system_conditions(self, conf: SystemctlConf, section: str = Unit, warning: int = logging.WARNING) -> List[str]:
-        problems: List[str] = []
+    def check_system_conditions(self, conf: SystemctlConf, section: str = Unit, warning: int = logging.WARNING) -> list[str]:
+        problems: list[str] = []
         unit = conf.name()
         import platform
         for spec in ["ConditionArchitecture", "AssertArchitecture"]:
@@ -2204,9 +2204,9 @@ class SystemctlUnitFiles:
                         logg.log(warn, "%s: %s - avoid %s - have %s", unit, spec, want, have)
                         problems += [spec]
         return problems
-    def check_file_conditions(self, conf: SystemctlConf, section: str = Unit, warning: int = logging.WARNING) -> List[str]:
+    def check_file_conditions(self, conf: SystemctlConf, section: str = Unit, warning: int = logging.WARNING) -> list[str]:
         # added in Systemctl 244
-        problems: List[str] = []
+        problems: list[str] = []
         unit = conf.name()
         for spec in ["ConditionPathExistsGlob", "AssertPathExistsGlob"]:
             warn = logging.ERROR if "Assert" in spec else warning
@@ -2359,9 +2359,9 @@ class SystemctlUnitFiles:
         haveExecStart = conf.getlist(section, "ExecStart", [])
         haveExecStop = conf.getlist(section, "ExecStop", [])
         haveExecReload = conf.getlist(section, "ExecReload", [])
-        usedExecStart: List[str] = []
-        usedExecStop: List[str] = []
-        usedExecReload: List[str] = []
+        usedExecStart: list[str] = []
+        usedExecStop: list[str] = []
+        usedExecReload: list[str] = []
         if haveType not in ["simple", "exec", "forking", "notify", "oneshot", "dbus", "idle"]:
             logg.error(" %s: Failed to parse service type, ignoring: %s", unit, haveType)
             errors += 100
@@ -2434,7 +2434,7 @@ class SystemctlUnitFiles:
                 logg.error(" %s: Failed to load environment files: %s", unit, env_file)
                 errors += 101
         return errors
-    def exec_check(self, conf: SystemctlConf, env: Dict[str, str], section: str = Service, exectype: str = NIX) -> bool:
+    def exec_check(self, conf: SystemctlConf, env: dict[str, str], section: str = Service, exectype: str = NIX) -> bool:
         if conf is None: # pragma: no cover (is never null)
             return True
         if not conf.data.has_section(section):
@@ -2517,7 +2517,7 @@ class SystemctlUnitFiles:
                 time.sleep(1)
             logg.error(" !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
         return False
-    def expand_cmd(self, cmd: str, env: Dict[str, str], conf: SystemctlConf) -> Tuple[ExecMode, List[str]]:
+    def expand_cmd(self, cmd: str, env: dict[str, str], conf: SystemctlConf) -> tuple[ExecMode, list[str]]:
         mode, exe = exec_path(cmd)
         if mode.noexpand:
             newcmd = self.split_cmd(exe)
@@ -2527,13 +2527,13 @@ class SystemctlUnitFiles:
             if len(newcmd) > 1:
                 del newcmd[1] # TODO: keep but allow execve calls to pick it up
         return mode, newcmd
-    def split_cmd(self, cmd: str) -> List[str]:
+    def split_cmd(self, cmd: str) -> list[str]:
         cmd2 = cmd.replace("\\\n", "")
-        newcmd: List[str] = []
+        newcmd: list[str] = []
         for part in shlex.split(cmd2):
             newcmd += [part]
         return newcmd
-    def split_cmd_and_expand(self, cmd: str, env: Dict[str, str], conf: SystemctlConf) -> List[str]:
+    def split_cmd_and_expand(self, cmd: str, env: dict[str, str], conf: SystemctlConf) -> list[str]:
         """ expand ExecCmd statements including %i and $MAINPID """
         cmd2 = cmd.replace("\\\n", "")
         # according to documentation, when bar="one two" then the expansion
@@ -2552,7 +2552,7 @@ class SystemctlUnitFiles:
             logg.log(DEBUG_EXPAND, "can not expand $%s}}", name)
             return ""  # empty string
         cmd3 = re.sub(r"[$](\w+)", lambda m: get_env1(m), cmd2)
-        newcmd: List[str] = []
+        newcmd: list[str] = []
         for part in shlex.split(cmd3):
             part2 = self.expand_special(part, conf)
             newcmd += [re.sub(r"[$][{](\w+)[}]", lambda m: get_env2(m), part2)] # type: ignore[arg-type]
@@ -2565,13 +2565,13 @@ class SystemctlStandardInpOutErr(NamedTuple):
 
 class SystemctlJournal:
     unitfiles: SystemctlUnitFiles
-    _log_file: Dict[str, int]
-    _log_hold: Dict[str, bytes]
+    _log_file: dict[str, int]
+    _log_hold: dict[str, bytes]
     _log_folder: str
     no_pager: bool
-    tail_cmds: List[str]
-    less_cmds: List[str]
-    cat_cmds: List[str]
+    tail_cmds: list[str]
+    less_cmds: list[str]
+    cat_cmds: list[str]
     def __init__(self, unitfiles: Optional[SystemctlUnitFiles] = None) -> None:
         self.unitfiles = unitfiles or SystemctlUnitFiles(_root)
         self._log_file = {}
@@ -2582,7 +2582,7 @@ class SystemctlJournal:
         self.cat_cmds = CAT_CMDS
         self.no_pager = _no_pager
         self.exec_spawn = EXEC_SPAWN
-    def start_log_files(self, units: List[str]) -> None:
+    def start_log_files(self, units: list[str]) -> None:
         self._log_file = {}
         self._log_hold = {}
         for unit in units:
@@ -2598,9 +2598,9 @@ class SystemctlJournal:
                 self._log_hold[unit] = b""
             except OSError as e:
                 logg.error("can not open %s log: %s >> %s", unit, log_path, e)
-    def read_log_files(self, units: List[str]) -> None:
+    def read_log_files(self, units: list[str]) -> None:
         self.print_log_files(units)
-    def print_log_files(self, units: List[str], stdout: int = 1) -> int:
+    def print_log_files(self, units: list[str], stdout: int = 1) -> int:
         BUFSIZE = LOG_BUFSIZE
         printed = 0
         for unit in units:
@@ -2632,7 +2632,7 @@ class SystemctlJournal:
                     except BlockingIOError:
                         pass
         return printed
-    def stop_log_files(self, units: List[str]) -> None:
+    def stop_log_files(self, units: list[str]) -> None:
         for unit in units:
             try:
                 if unit in self._log_file:
@@ -2662,7 +2662,7 @@ class SystemctlJournal:
             err = True
         return out and err
     def log_unit_from(self, conf: SystemctlConf, lines: Optional[int] = None, follow: bool = False) -> int:
-        cmd_args: List[Union[str, bytes]] = []
+        cmd_args: list[Union[str, bytes]] = []
         return self.tail_log_file(self.get_log_from(conf), lines, follow, conf.name())
     def tail_log_file(self, log_path: str, lines: Optional[int] = None, follow: bool = False, unit: str = NIX) -> int:
         if follow:
@@ -2857,7 +2857,7 @@ class SystemctlListenThread(threading.Thread):
 class Systemctl:
     """ emulation for systemctl commands """
     error: int
-    _extra_vars: List[str]
+    _extra_vars: list[str]
     _force: bool
     _full: bool
     _no_ask_password: bool
@@ -2878,9 +2878,9 @@ class Systemctl:
     init_mode: int
     journal: SystemctlJournal
     _boottime: Optional[float]
-    _restarted_unit: Dict[str, List[float]]
-    _restart_failed_units: Dict[str, float]
-    _sockets: Dict[str, SystemctlSocket]
+    _restarted_unit: dict[str, list[float]]
+    _restart_failed_units: dict[str, float]
+    _sockets: dict[str, SystemctlSocket]
     loop_sleep: int
     loop_lock: threading.Lock
     unitfiles: SystemctlUnitFiles
@@ -2921,12 +2921,12 @@ class Systemctl:
         return string.capwords(get_unit_type(module) or default)
     def get_unit_section_from(self, conf: SystemctlConf, default: str = Service) -> str:
         return self.get_unit_section(conf.name(), default)
-    def list_service_units(self, *modules: str) -> List[Tuple[str, str, str]]: # -> [ (unit,loaded+active+substate,description) ]
+    def list_service_units(self, *modules: str) -> list[tuple[str, str, str]]: # -> [ (unit,loaded+active+substate,description) ]
         """ show all the service units """
-        result: Dict[str, str] = {}
-        active: Dict[str, str] = {}
-        substate: Dict[str, str] = {}
-        description: Dict[str, str] = {}
+        result: dict[str, str] = {}
+        active: dict[str, str] = {}
+        substate: dict[str, str] = {}
+        description: dict[str, str] = {}
         for unit in self.unitfiles.match_units(to_list(modules)):
             result[unit] = "not-found"
             active[unit] = "inactive"
@@ -2950,7 +2950,7 @@ class Systemctl:
                 else:
                     del result[unit]
         return [(unit, result[unit] + " " + active[unit] + " " + substate[unit], description[unit]) for unit in sorted(result)]
-    def list_units_modules(self, *modules: str) -> List[Tuple[str, str, str]]: # -> [ (unit,loaded,description) ]
+    def list_units_modules(self, *modules: str) -> list[tuple[str, str, str]]: # -> [ (unit,loaded,description) ]
         """ list-units [PATTERN]... -- List loaded units.
         If one or more PATTERNs are specified, only units matching one of
         them are shown. NOTE: This is the default command."""
@@ -2960,11 +2960,11 @@ class Systemctl:
             return result
         found = "%s loaded units listed." % len(result)
         return result + [("", "", ""), (found, "", ""), (hint, "", "")]
-    def list_service_unit_files(self, *modules: str) -> List[Tuple[str, str]]: # -> [ (unit,enabled) ]
+    def list_service_unit_files(self, *modules: str) -> list[tuple[str, str]]: # -> [ (unit,enabled) ]
         """ show all the service units and the enabled status"""
         logg.debug("list service unit files for %s", modules)
-        result: Dict[str, Optional[SystemctlConf]] = {}
-        enabled: Dict[str, str] = {}
+        result: dict[str, Optional[SystemctlConf]] = {}
+        enabled: dict[str, str] = {}
         for unit in self.unitfiles.match_units(to_list(modules)):
             if self._only_type and get_unit_type(unit) not in self._only_type:
                 continue
@@ -2980,10 +2980,10 @@ class Systemctl:
             except OSError as e:
                 logg.warning("list-units >> %s", e)
         return [(unit, enabled[unit]) for unit in sorted(result) if result[unit]]
-    def list_target_unit_files(self, *modules: str) -> List[Tuple[str, str]]: # -> [ (unit,enabled) ]
+    def list_target_unit_files(self, *modules: str) -> list[tuple[str, str]]: # -> [ (unit,enabled) ]
         """ show all the target units and the enabled status"""
-        enabled: Dict[str, str] = {}
-        targets: Dict[str, Optional[str]] = {}
+        enabled: dict[str, str] = {}
+        targets: dict[str, Optional[str]] = {}
         for target, filepath in self.unitfiles.each_target_file():
             logg.info("target %s", filepath)
             targets[target] = filepath
@@ -2996,17 +2996,17 @@ class Systemctl:
             if unit in _all_common_disabled:
                 enabled[unit] = "disabled"
         return [(unit, enabled[unit]) for unit in sorted(targets)]
-    def list_service_unit_basics(self) -> List[Tuple[str, str, str]]:
+    def list_service_unit_basics(self) -> list[tuple[str, str, str]]:
         """ show all the basic loading state of services """
         return self.unitfiles.list_all()
-    def list_unit_files_modules(self, *modules: str) -> List[Tuple[str, str]]: # -> [ (unit,enabled) ]
+    def list_unit_files_modules(self, *modules: str) -> list[tuple[str, str]]: # -> [ (unit,enabled) ]
         """ list-unit-files [PATTERN]... -- List installed unit files
         List installed unit files and their enablement state (as reported
         by is-enabled). If one or more PATTERNs are specified, only units
         whose filename (just the last component of the path) matches one of
         them are shown. This command reacts to limitations of --type being
         --type=service or --type=target (and --now for some basics)."""
-        result: List[Tuple[str, str]] = []
+        result: list[tuple[str, str]] = []
         if self._now:
             basics = self.list_service_unit_basics()
             result = [(name, sysv + " " + filename) for name, sysv, filename in basics]
@@ -3146,9 +3146,9 @@ class Systemctl:
         except IOError as e:
             logg.error("[status] writing STATUS %s >> %s\n\t to status file %s", status, e, status_file)
         return True
-    def read_status_from(self, conf: SystemctlConf) -> Dict[str, str]:
+    def read_status_from(self, conf: SystemctlConf) -> dict[str, str]:
         status_file = self.get_status_file_from(conf)
-        status: Dict[str, str] = {}
+        status: dict[str, str] = {}
         # if not status_file:
         #   return status
         if not os.path.isfile(status_file):
@@ -3300,10 +3300,10 @@ class Systemctl:
             logg.warning("while reading file size >> %s\n of %s", e, filename)
             return 0
     #
-    def command_of_unit(self, unit: str) -> Union[None, List[str]]:
+    def command_of_unit(self, unit: str) -> Union[None, list[str]]:
         """ command [UNIT]. -- show service settings (experimental)
             or use -p VarName to show another property than 'ExecStart' """
-        found: List[str]
+        found: list[str]
         conf = self.unitfiles.load_conf(unit)
         if conf is None:
             logg.error("Unit %s not found.", unit)
@@ -3315,7 +3315,7 @@ class Systemctl:
                 found += conf.getlist(Service, prop)
             return found
         return conf.getlist(Service, "ExecStart")
-    def environment_of_unit(self, unit: str) -> Union[None, Dict[str, str]]:
+    def environment_of_unit(self, unit: str) -> Union[None, dict[str, str]]:
         """ environment [UNIT]. -- show environment parts """
         conf = self.unitfiles.load_conf(unit)
         if conf is None:
@@ -3323,16 +3323,16 @@ class Systemctl:
             self.error |= NOT_FOUND
             return None
         return self.unitfiles.get_env(conf)
-    def system_exec_env(self) -> List[str]:
+    def system_exec_env(self) -> list[str]:
         """ show-environment -- show init environment parts """
         return list(self.each_system_exec_env({}))
-    def each_system_exec_env(self, env: Dict[str, str]) -> Iterator[str]:
+    def each_system_exec_env(self, env: dict[str, str]) -> Iterator[str]:
         """ show init environment parts """
         values = self.extend_exec_env(env)
         for name in sorted(values):
             yield "%s=%s" %(name, values[name])
     def remove_service_directories(self, conf: SystemctlConf, section: str = Service) -> bool:
-        env: Dict[str, str]
+        env: dict[str, str]
         ok = True
         nameRuntimeDirectory = self.unitfiles.get_RuntimeDirectory(conf, section)
         keepRuntimeDirectory = self.unitfiles.get_RuntimeDirectoryPreserve(conf, section)
@@ -3434,7 +3434,7 @@ class Systemctl:
                 dirpath = os_path(self._root, path)
                 ok = self.do_rm_tree(dirpath) and ok
         return ok
-    def env_service_directories(self, conf: SystemctlConf) -> Dict[str, str]:
+    def env_service_directories(self, conf: SystemctlConf) -> dict[str, str]:
         envs = {}
         section = self.get_unit_section_from(conf)
         nameRuntimeDirectory = self.unitfiles.get_RuntimeDirectory(conf, section)
@@ -3474,7 +3474,7 @@ class Systemctl:
             path = os.path.join(CONFIG, name)
             envs["CONFIGURATION_DIRECTORY"] = path
         return envs
-    def create_service_directories(self, conf: SystemctlConf) -> Dict[str, str]:
+    def create_service_directories(self, conf: SystemctlConf) -> dict[str, str]:
         envs = {}
         section = self.get_unit_section_from(conf)
         nameRuntimeDirectory = self.unitfiles.get_RuntimeDirectory(conf, section)
@@ -3639,8 +3639,8 @@ class Systemctl:
         """ clean [UNIT]... -- remove the state directories
         /// it recognizes --what=all or any of configuration, state, cache, logs, runtime
             while an empty value (the default) removes cache and runtime directories"""
-        missing: List[str] = []
-        units: List[str] = []
+        missing: list[str] = []
+        units: list[str] = []
         for module in modules:
             matched = self.unitfiles.match_units(to_list(module))
             if not matched:
@@ -3656,7 +3656,7 @@ class Systemctl:
             self.error |= NOT_FOUND
         ok = self.clean_units(units)
         return ok and not missing
-    def clean_units(self, units: List[str], what: str = NIX) -> bool:
+    def clean_units(self, units: list[str], what: str = NIX) -> bool:
         if not what:
             what = self._only_what[0]
         ok = True
@@ -3677,8 +3677,8 @@ class Systemctl:
         """ logs [UNIT]... -- start 'less' on the log files for the services
         /// use '-f' to follow and '-n lines' to limit output using 'tail',
             using '--no-pager' just does a full 'cat'"""
-        missing: List[str] = []
-        units: List[str] = []
+        missing: list[str] = []
+        units: list[str] = []
         for module in modules:
             matched = self.unitfiles.match_units(to_list(module))
             if not matched:
@@ -3697,7 +3697,7 @@ class Systemctl:
             self.error = result
             return False
         return not missing
-    def log_units(self, units: List[str], lines: Optional[int] = None, follow: bool = False) -> int:
+    def log_units(self, units: list[str], lines: Optional[int] = None, follow: bool = False) -> int:
         result = 0
         for unit in self.unitfiles.sorted_after(units):
             exitcode = self.log_unit(unit, lines, follow)
@@ -3793,7 +3793,7 @@ class Systemctl:
             if timeout > 2:
                 logg.debug("socket.timeout >> %s", e)
         return result
-    def wait_notify_socket(self, notify: NotifySocket, timeout: float, pid: Optional[int] = None, pid_file: Optional[str] = None) -> Dict[str, str]:
+    def wait_notify_socket(self, notify: NotifySocket, timeout: float, pid: Optional[int] = None, pid_file: Optional[str] = None) -> dict[str, str]:
         if not os.path.exists(notify.socketfile):
             logg.info("no $NOTIFY_SOCKET exists")
             return {}
@@ -3803,7 +3803,7 @@ class Systemctl:
         status = ""
         logg.info("wait $NOTIFY_SOCKET, timeout %s (lapse %s)", timeout, lapseTimeout)
         waiting = " ---"
-        results: Dict[str, str] = {}
+        results: dict[str, str] = {}
         for attempt in range(int(timeout)+1):
             if pid and not self.is_active_pid(pid):
                 logg.info("seen dead PID %s", pid)
@@ -3848,8 +3848,8 @@ class Systemctl:
         """ start [UNIT]... -- start these units
         /// SPECIAL: with --now or --init it will
             run the init-loop and stop the units afterwards """
-        missing: List[str] = []
-        units: List[str] = []
+        missing: list[str] = []
+        units: list[str] = []
         for module in modules:
             matched = self.unitfiles.match_units(to_list(module))
             if not matched:
@@ -3863,7 +3863,7 @@ class Systemctl:
             self.error |= NOT_FOUND
         init = self._now or self.init_mode
         return self.start_units(units, init) and not missing
-    def start_units(self, units: List[str], init: Optional[int] = None) -> bool:
+    def start_units(self, units: list[str], init: Optional[int] = None) -> bool:
         """ fails if any unit does not start
         /// SPECIAL: may run the init-loop and
             stop the named units afterwards """
@@ -4157,8 +4157,8 @@ class Systemctl:
             return True
     def listen_modules(self, *modules: str) -> bool:
         """ listen [UNIT]... -- listen socket units"""
-        missing: List[str] = []
-        units: List[str] = []
+        missing: list[str] = []
+        units: list[str] = []
         for module in modules:
             matched = self.unitfiles.match_units(to_list(module))
             if not matched:
@@ -4171,7 +4171,7 @@ class Systemctl:
             logg.error("Unit %s not found.", " and ".join(missing))
             self.error |= NOT_FOUND
         return self.listen_units(units) and not missing
-    def listen_units(self, units: List[str]) -> bool:
+    def listen_units(self, units: list[str]) -> bool:
         """ fails if any socket does not start """
         self.wait_system()
         done = True
@@ -4318,7 +4318,7 @@ class Systemctl:
                 logg.debug("%s post-start done (%s) <-%s>", runs,
                            run.returncode or "OK", run.signal or "")
             return True
-    def socketlist(self) -> List[SystemctlSocket]:
+    def socketlist(self) -> list[SystemctlSocket]:
         return list(self._sockets.values())
     def create_socket(self, conf: SystemctlConf) -> Optional[socket.socket]:
         unsupported = ["ListenUSBFunction", "ListenMessageQueue", "ListenNetlink"]
@@ -4422,7 +4422,7 @@ class Systemctl:
             sock.close()
             return None
         return sock
-    def extend_exec_env(self, env: Dict[str, str]) -> Dict[str, str]:
+    def extend_exec_env(self, env: dict[str, str]) -> dict[str, str]:
         env = env.copy()
         # implant DefaultPath into $PATH
         path = env.get("PATH", DefaultPath)
@@ -4453,12 +4453,12 @@ class Systemctl:
             os.dup2(std.out.fileno(), sys.stdout.fileno())
             os.dup2(std.err.fileno(), sys.stderr.fileno())
         # implicit: std.inp.close(), std.out.close(), std.err.close()
-    def execve_from(self, conf: SystemctlConf, cmd: List[str], env: Dict[str, str], full_priv: Bool = False) -> NoReturn:
+    def execve_from(self, conf: SystemctlConf, cmd: list[str], env: dict[str, str], full_priv: bool = False) -> NoReturn:
         """ this code is commonly run in a child process // returns exit-code"""
         runs = conf.get(Service, "Type", "simple").lower()
         # logg.debug("%s process for %s => %s", runs, strE(conf.name()), strQ(conf.filename()))
         self.dup2_journal_log(conf)
-        cmd_args: List[Union[str, bytes]] = []
+        cmd_args: list[Union[str, bytes]] = []
         #
         if full_priv:
             runuser = "root"
@@ -4497,8 +4497,8 @@ class Systemctl:
         return None
     def stop_modules(self, *modules: str) -> bool:
         """ stop [UNIT]... -- stop these units """
-        missing: List[str] = []
-        units: List[str] = []
+        missing: list[str] = []
+        units: list[str] = []
         for module in modules:
             matched = self.unitfiles.match_units(to_list(module))
             if not matched:
@@ -4511,7 +4511,7 @@ class Systemctl:
             logg.error("Unit %s not found.", " and ".join(missing))
             self.error |= NOT_FOUND
         return self.stop_units(units) and not missing
-    def stop_units(self, units: List[str]) -> bool:
+    def stop_units(self, units: list[str]) -> bool:
         """ fails if any unit fails to stop """
         self.wait_system()
         done = True
@@ -4726,8 +4726,8 @@ class Systemctl:
     def reload_modules(self, *modules: str) -> bool:
         """ reload [UNIT]... -- reload these units """
         self.wait_system()
-        missing: List[str] = []
-        units: List[str] = []
+        missing: list[str] = []
+        units: list[str] = []
         for module in modules:
             matched = self.unitfiles.match_units(to_list(module))
             if not matched:
@@ -4740,7 +4740,7 @@ class Systemctl:
             logg.error("Unit %s not found.", " and ".join(missing))
             self.error |= NOT_FOUND
         return self.reload_units(units) and not missing
-    def reload_units(self, units: List[str]) -> bool:
+    def reload_units(self, units: list[str]) -> bool:
         """ fails if any unit fails to reload """
         self.wait_system()
         done = True
@@ -4834,8 +4834,8 @@ class Systemctl:
             return False
     def restart_modules(self, *modules: str) -> bool:
         """ restart [UNIT]... -- restart these units """
-        missing: List[str] = []
-        units: List[str] = []
+        missing: list[str] = []
+        units: list[str] = []
         for module in modules:
             matched = self.unitfiles.match_units(to_list(module))
             if not matched:
@@ -4848,7 +4848,7 @@ class Systemctl:
             logg.error("Unit %s not found.", " and ".join(missing))
             self.error |= NOT_FOUND
         return self.restart_units(units) and not missing
-    def restart_units(self, units: List[str]) -> bool:
+    def restart_units(self, units: list[str]) -> bool:
         """ fails if any unit fails to restart """
         self.wait_system()
         done = True
@@ -4885,8 +4885,8 @@ class Systemctl:
         return self.do_start_unit_from(conf)
     def try_restart_modules(self, *modules: str) -> bool:
         """ try-restart [UNIT]... -- try-restart these units """
-        missing: List[str] = []
-        units: List[str] = []
+        missing: list[str] = []
+        units: list[str] = []
         for module in modules:
             matched = self.unitfiles.match_units(to_list(module))
             if not matched:
@@ -4899,7 +4899,7 @@ class Systemctl:
             logg.error("Unit %s not found.", " and ".join(missing))
             self.error |= NOT_FOUND
         return self.try_restart_units(units) and not missing
-    def try_restart_units(self, units: List[str]) -> bool:
+    def try_restart_units(self, units: list[str]) -> bool:
         """ fails if any module fails to try-restart """
         self.wait_system()
         done = True
@@ -4923,8 +4923,8 @@ class Systemctl:
         return True
     def reload_or_restart_modules(self, *modules: str) -> bool:
         """ reload-or-restart [UNIT]... -- reload or restart these units """
-        missing: List[str] = []
-        units: List[str] = []
+        missing: list[str] = []
+        units: list[str] = []
         for module in modules:
             matched = self.unitfiles.match_units(to_list(module))
             if not matched:
@@ -4937,7 +4937,7 @@ class Systemctl:
             logg.error("Unit %s not found.", " and ".join(missing))
             self.error |= NOT_FOUND
         return self.reload_or_restart_units(units) and not missing
-    def reload_or_restart_units(self, units: List[str]) -> bool:
+    def reload_or_restart_units(self, units: list[str]) -> bool:
         """ fails if any unit does not reload-or-restart """
         self.wait_system()
         done = True
@@ -4975,8 +4975,8 @@ class Systemctl:
             return self.do_restart_unit_from(conf)
     def reload_or_try_restart_modules(self, *modules: str) -> bool:
         """ reload-or-try-restart [UNIT]... -- reload or try-restart these units """
-        missing: List[str] = []
-        units: List[str] = []
+        missing: list[str] = []
+        units: list[str] = []
         for module in modules:
             matched = self.unitfiles.match_units(to_list(module))
             if not matched:
@@ -4989,7 +4989,7 @@ class Systemctl:
             logg.error("Unit %s not found.", " and ".join(missing))
             self.error |= NOT_FOUND
         return self.reload_or_try_restart_units(units) and not missing
-    def reload_or_try_restart_units(self, units: List[str]) -> bool:
+    def reload_or_try_restart_units(self, units: list[str]) -> bool:
         """ fails if any unit fails to reload-or-try-restart """
         self.wait_system()
         done = True
@@ -5019,8 +5019,8 @@ class Systemctl:
             return self.do_restart_unit_from(conf)
     def kill_modules(self, *modules: str) -> bool:
         """ kill [UNIT]... -- kill these units """
-        missing: List[str] = []
-        units: List[str] = []
+        missing: list[str] = []
+        units: list[str] = []
         for module in modules:
             matched = self.unitfiles.match_units(to_list(module))
             if not matched:
@@ -5033,7 +5033,7 @@ class Systemctl:
             logg.error("Unit %s not found.", " and ".join(missing))
             # self.error |= NOT_FOUND
         return self.kill_units(units) and not missing
-    def kill_units(self, units: List[str]) -> bool:
+    def kill_units(self, units: list[str]) -> bool:
         """ fails if any unit could not be killed """
         self.wait_system()
         done = True
@@ -5136,7 +5136,7 @@ class Systemctl:
                 logg.error("kill PID %s => %s", pid, str(e))
                 return False
         return not pid_exists(pid) or pid_zombie(pid)
-    def is_active_modules(self, *modules: str) -> List[str]:
+    def is_active_modules(self, *modules: str) -> list[str]:
         """ is-active [UNIT].. -- check if these units are in active state
         implements True if all is-active = True """
         # systemctl returns multiple lines, one for each argument
@@ -5150,9 +5150,9 @@ class Systemctl:
         # However: # TODO! BUG in original systemctl!
         #   documentation says " exit code 0 if at least one is active"
         #   and "Unless --quiet is specified, print the unit state"
-        units: List[str]
+        units: list[str]
         units = []
-        results: List[str] = []
+        results: list[str] = []
         for module in modules:
             units = self.unitfiles.match_units(to_list(module))
             if not units:
@@ -5259,7 +5259,7 @@ class Systemctl:
                     elif state not in ["active"]:
                         result = state
             return result
-    def get_active_target_list(self) -> List[str]:
+    def get_active_target_list(self) -> list[str]:
         current_target = self.get_default_target()
         target_list = self.unitfiles.get_target_list(current_target)
         target_list += [DefaultUnit] # upper end
@@ -5289,12 +5289,12 @@ class Systemctl:
             return "running"
         else:
             return "dead"
-    def is_failed_modules(self, *modules: str) -> List[str]:
+    def is_failed_modules(self, *modules: str) -> list[str]:
         """ is-failed [UNIT]... -- check if these units are in failes state
         implements True if any is-active = True """
-        units: List[str] = []
-        missing: List[str] = []
-        results: List[str] = []
+        units: list[str] = []
+        missing: list[str] = []
+        results: list[str] = []
         for module in modules:
             units = self.unitfiles.match_units(to_list(module))
             if not units:
@@ -5324,8 +5324,8 @@ class Systemctl:
         return self.get_active_from(conf) == "failed"
     def reset_failed_modules(self, *modules: str) -> bool:
         """ reset-failed [UNIT]... -- Reset failed state for all, one, or more units """
-        missing: List[str] = []
-        units: List[str] = []
+        missing: list[str] = []
+        units: list[str] = []
         status = True
         for module in modules:
             units = self.unitfiles.match_units(to_list(module))
@@ -5376,8 +5376,8 @@ class Systemctl:
     def status_modules(self, *modules: str) -> str:
         """ status [UNIT]... check the status of these units.
         """
-        missing: List[str] = []
-        units: List[str] = []
+        missing: list[str] = []
+        units: list[str] = []
         for module in modules:
             matched = self.unitfiles.match_units(to_list(module))
             if not matched:
@@ -5392,7 +5392,7 @@ class Systemctl:
             # self.error |= NOT_OK | NOT_ACTIVE # 3
             # # same as (dead) # original behaviour # FIXME
         return self.status_units(units)
-    def status_units(self, units: List[str]) -> str:
+    def status_units(self, units: list[str]) -> str:
         """ concatenates the status output of all units
             and the last non-successful statuscode """
         status = 0
@@ -5407,7 +5407,7 @@ class Systemctl:
         if status:
             self.error |= NOT_OK | NOT_ACTIVE # 3
         return result
-    def status_unit(self, unit: str) -> Tuple[int, str]:
+    def status_unit(self, unit: str) -> tuple[int, str]:
         conf = self.unitfiles.get_conf(unit)
         result = "%s - %s" % (unit, self.unitfiles.get_Description(conf))
         loaded = conf.is_loaded()
@@ -5430,8 +5430,8 @@ class Systemctl:
     def cat_modules(self, *modules: str) -> str:
         """ cat [UNIT]... show the *.system file for these"
         """
-        missing: List[str] = []
-        units: List[str] = []
+        missing: list[str] = []
+        units: list[str] = []
         for module in modules:
             matched = self.unitfiles.match_units(to_list(module))
             if not matched:
@@ -5446,7 +5446,7 @@ class Systemctl:
             self.error |= NOT_OK
         result = self.cat_units(units)
         return result
-    def cat_units(self, units: List[str]) -> str:
+    def cat_units(self, units: list[str]) -> str:
         done = True
         result = ""
         for unit in units:
@@ -5478,8 +5478,8 @@ class Systemctl:
         if self.unitfiles.user_mode():
             logg.warning("preset makes no sense in --user mode")
             return True
-        missing: List[str] = []
-        units: List[str] = []
+        missing: list[str] = []
+        units: list[str] = []
         for module in modules:
             matched = self.unitfiles.match_units(to_list(module))
             if not matched:
@@ -5492,7 +5492,7 @@ class Systemctl:
             logg.error("Unit %s not found.", " and ".join(missing))
             # self.error |= NOT_FOIUND
         return self.preset_units(units) and not missing
-    def preset_units(self, units: List[str]) -> bool:
+    def preset_units(self, units: list[str]) -> bool:
         """ fails if any unit could not be changed """
         self.wait_system()
         fails = 0
@@ -5548,8 +5548,8 @@ class Systemctl:
         return os.path.join(basefolder, wanted)
     def enable_modules(self, *modules: str) -> bool:
         """ enable [UNIT]... -- enable these units """
-        missing: List[str] = []
-        units: List[str] = []
+        missing: list[str] = []
+        units: list[str] = []
         for module in modules:
             matched = self.unitfiles.match_units(to_list(module))
             if not matched:
@@ -5563,7 +5563,7 @@ class Systemctl:
             logg.error("Unit %s not found.", " and ".join(missing))
             # self.error |= NOT_FOUND
         return self.enable_units(units) and not missing
-    def enable_units(self, units: List[str]) -> bool:
+    def enable_units(self, units: list[str]) -> bool:
         self.wait_system()
         done = True
         for unit in units:
@@ -5655,8 +5655,8 @@ class Systemctl:
         return True
     def disable_modules(self, *modules: str) -> bool:
         """ disable [UNIT]... -- disable these units """
-        missing: List[str] = []
-        units: List[str] = []
+        missing: list[str] = []
+        units: list[str] = []
         for module in modules:
             matched = self.unitfiles.match_units(to_list(module))
             if not matched:
@@ -5669,7 +5669,7 @@ class Systemctl:
             logg.error("Unit %s not found.", " and ".join(missing))
             # self.error |= NOT_FOUND
         return self.disable_units(units) and not missing
-    def disable_units(self, units: List[str]) -> bool:
+    def disable_units(self, units: list[str]) -> bool:
         self.wait_system()
         done = True
         for unit in units:
@@ -5746,11 +5746,11 @@ class Systemctl:
         if os.path.exists(target):
             return True
         return False
-    def is_enabled_modules(self, *modules: str) -> List[str]:
+    def is_enabled_modules(self, *modules: str) -> list[str]:
         """ is-enabled [UNIT]... -- check if these units are enabled
         returns True if any of them is enabled."""
-        missing: List[str] = []
-        units: List[str] = []
+        missing: list[str] = []
+        units: list[str] = []
         for module in modules:
             matched = self.unitfiles.match_units(to_list(module))
             if not matched:
@@ -5763,10 +5763,10 @@ class Systemctl:
             logg.error("Unit %s not found.", " and ".join(missing))
             # self.error |= NOT_FOUND
         return self.is_enabled_units(units) # and not missing
-    def is_enabled_units(self, units: List[str]) -> List[str]:
+    def is_enabled_units(self, units: list[str]) -> list[str]:
         """ true if any is enabled, and a list of infos """
         result = False
-        infos: List[str] = []
+        infos: list[str] = []
         for unit in units:
             infos += [self.enabled_unit(unit)]
             if self.is_enabled(unit):
@@ -5817,8 +5817,8 @@ class Systemctl:
         return "disabled"
     def mask_modules(self, *modules: str) -> bool:
         """ mask [UNIT]... -- mask non-startable units """
-        missing: List[str] = []
-        units: List[str] = []
+        missing: list[str] = []
+        units: list[str] = []
         for module in modules:
             matched = self.unitfiles.match_units(to_list(module))
             if not matched:
@@ -5831,7 +5831,7 @@ class Systemctl:
             logg.error("Unit %s not found.", " and ".join(missing))
             self.error |= NOT_FOUND
         return self.mask_units(units) and not missing
-    def mask_units(self, units: List[str]) -> bool:
+    def mask_units(self, units: list[str]) -> bool:
         self.wait_system()
         done = True
         for unit in units:
@@ -5886,8 +5886,8 @@ class Systemctl:
                 yield folder
     def unmask_modules(self, *modules: str) -> bool:
         """ unmask [UNIT]... -- unmask non-startable units """
-        missing: List[str] = []
-        units: List[str] = []
+        missing: list[str] = []
+        units: list[str] = []
         for module in modules:
             matched = self.unitfiles.match_units(to_list(module))
             if not matched:
@@ -5900,7 +5900,7 @@ class Systemctl:
             logg.error("Unit %s not found.", " and ".join(missing))
             self.error |= NOT_FOUND
         return self.unmask_units(units) and not missing
-    def unmask_units(self, units: List[str]) -> bool:
+    def unmask_units(self, units: list[str]) -> bool:
         self.wait_system()
         done = True
         for unit in units:
@@ -5935,11 +5935,11 @@ class Systemctl:
         else:
             logg.warning("target is not a symlink: %s", target)
             return True
-    def list_dependencies_modules(self, *modules: str) -> List[str]:
+    def list_dependencies_modules(self, *modules: str) -> list[str]:
         """ list-dependencies [UNIT]... show the dependency tree"
         """
-        missing: List[str] = []
-        units: List[str] = []
+        missing: list[str] = []
+        units: list[str] = []
         for module in modules:
             matched = self.unitfiles.match_units(to_list(module))
             if not matched:
@@ -5952,19 +5952,19 @@ class Systemctl:
             logg.error("Unit %s not found.", " and ".join(missing))
             # self.error |= NOT_FOUND
         return self.list_dependencies_units(units) # and not missing
-    def list_dependencies_units(self, units: List[str]) -> List[str]:
-        result: List[str] = []
+    def list_dependencies_units(self, units: list[str]) -> list[str]:
+        result: list[str] = []
         for unit in units:
             if result:
                 result += ["", ""]
             result += self.list_dependencies_unit(unit)
         return result
-    def list_dependencies_unit(self, unit: str) -> List[str]:
-        result: List[str] = []
+    def list_dependencies_unit(self, unit: str) -> list[str]:
+        result: list[str] = []
         for line in self.unitfiles.list_dependencies(unit, ""):
             result += [line]
         return result
-    def list_start_dependencies_modules(self, *modules: str) -> List[Tuple[str, str]]:
+    def list_start_dependencies_modules(self, *modules: str) -> list[tuple[str, str]]:
         """ list-start-dependencies [UNIT]... show the dependency tree (experimental)"
         """
         return self.unitfiles.list_start_dependencies_units(list(modules))
@@ -5988,7 +5988,7 @@ class Systemctl:
         if errors:
             logg.warning(" (%s) found %s problems", errors, errors % 100)
         return True # errors
-    def show_modules(self, *modules: str) -> List[str]:
+    def show_modules(self, *modules: str) -> list[str]:
         """ show [UNIT]... -- Show properties of one or more units
            Show properties of one or more units (or the manager itself).
            If no argument is specified, properties of the manager will be
@@ -6000,9 +6000,9 @@ class Systemctl:
            for formatted human-readable output.
            /
            NOTE: only a subset of properties is implemented """
-        notfound: List[str] = []
-        units: List[str] = []
-        missing: List[str] = []
+        notfound: list[str] = []
+        units: list[str] = []
+        missing: list[str] = []
         for module in modules:
             matched = self.unitfiles.match_units(to_list(module))
             if not matched:
@@ -6016,9 +6016,9 @@ class Systemctl:
             logg.error("Unit %s not found.", " and ".join(missing))
             # self.error |= NOT_FOUND
         return self.show_units(units) + notfound # and not missing
-    def show_units(self, units: List[str]) -> List[str]:
+    def show_units(self, units: list[str]) -> list[str]:
         logg.debug("show --property=%s", ",".join(self._only_property))
-        result: List[str] = []
+        result: list[str] = []
         for unit in units:
             if result:
                 result += [""]
@@ -6031,14 +6031,14 @@ class Systemctl:
                         continue
                 result += ["%s=%s" % (var, value)]
         return result
-    def show_unit_items(self, unit: str) -> Iterable[Tuple[str, str]]:
+    def show_unit_items(self, unit: str) -> Iterable[tuple[str, str]]:
         """ __show_unit_items [UNIT] -- show properties of a unit.
         """
         logg.info("try read unit %s", unit)
         conf = self.unitfiles.get_conf(unit)
         for entry in self.each_unit_items(unit, conf):
             yield entry
-    def each_unit_items(self, unit: str, conf: SystemctlConf) -> Iterable[Tuple[str, str]]:
+    def each_unit_items(self, unit: str, conf: SystemctlConf) -> Iterable[tuple[str, str]]:
         loaded = conf.is_loaded()
         if not loaded:
             loaded = "not-loaded"
@@ -6092,21 +6092,21 @@ class Systemctl:
     igno_always = ["network*", "dbus*", "systemd-*", "kdump*", "kmod*"]
     igno_always += ["purge-kernels.service", "after-local.service", "dm-event.*"] # as on opensuse
     igno_targets = ["remote-fs.target"]
-    def _ignored_unit(self, unit: str, ignore_list: List[str]) -> bool:
+    def _ignored_unit(self, unit: str, ignore_list: list[str]) -> bool:
         for ignore in ignore_list:
             if fnmatch.fnmatchcase(unit, ignore):
                 return True # ignore
             if fnmatch.fnmatchcase(unit, ignore+".service"):
                 return True # ignore
         return False
-    def default_services_modules(self, *modules: str) -> List[str]:
+    def default_services_modules(self, *modules: str) -> list[str]:
         """ default-services -- show the default services
             This is used internally to know the list of service to be started in the 'get-default'
             target runlevel when the container is started through default initialisation. It will
             ignore a number of services - use '--all' to show a longer list of services and
             use '--all --force' if not even a minimal filter shall be used.
         """
-        results: List[str] = []
+        results: list[str] = []
         targets = modules or [self.get_default_target()]
         for target in targets:
             units = self.target_default_services(target)
@@ -6115,7 +6115,7 @@ class Systemctl:
                 if unit not in results:
                     results.append(unit)
         return results
-    def target_default_services(self, target: Optional[str] = None, sysv: str = "S") -> List[str]:
+    def target_default_services(self, target: Optional[str] = None, sysv: str = "S") -> list[str]:
         """ get the default services for a target - this will ignore a number of services,
             use '--all' and --force' to get more services.
         """
@@ -6127,9 +6127,9 @@ class Systemctl:
         logg.debug("ignored services filter for default.target:\n\t%s", igno)
         default_target = target or self.get_default_target()
         return self.enabled_target_services(default_target, sysv, igno)
-    def enabled_target_services(self, target: str, sysv: str = "S", igno: Optional[List[str]] = None) -> List[str]:
+    def enabled_target_services(self, target: str, sysv: str = "S", igno: Optional[list[str]] = None) -> list[str]:
         igno = igno if igno else []
-        units: List[str] = []
+        units: list[str] = []
         if self.unitfiles.user_mode():
             targetlist = self.unitfiles.get_target_list(target)
             logg.debug("check for %s user services : %s", target, targetlist)
@@ -6185,9 +6185,9 @@ class Systemctl:
                     if unit not in units:
                         units.append(unit)
         return units
-    def enabled_target_user_local_units(self, target: str, unit_kind: str = ".service", igno: Optional[List[str]] = None) -> List[str]:
+    def enabled_target_user_local_units(self, target: str, unit_kind: str = ".service", igno: Optional[list[str]] = None) -> list[str]:
         igno = igno if igno else []
-        units: List[str] = []
+        units: list[str] = []
         for basefolder in self.unitfiles.user_folders():
             if not basefolder:
                 continue
@@ -6204,9 +6204,9 @@ class Systemctl:
                     if unit.endswith(unit_kind):
                         units.append(unit)
         return units
-    def enabled_target_user_system_units(self, target: str, unit_kind: str = ".service", igno: Optional[List[str]] = None) -> List[str]:
+    def enabled_target_user_system_units(self, target: str, unit_kind: str = ".service", igno: Optional[list[str]] = None) -> list[str]:
         igno = igno if igno else []
-        units: List[str] = []
+        units: list[str] = []
         for basefolder in self.unitfiles.system_folders():
             if not basefolder:
                 continue
@@ -6229,9 +6229,9 @@ class Systemctl:
                         else:
                             units.append(unit)
         return units
-    def enabled_target_installed_system_units(self, target: str, unit_type: str = ".service", igno: Optional[List[str]] = None) -> List[str]:
+    def enabled_target_installed_system_units(self, target: str, unit_type: str = ".service", igno: Optional[list[str]] = None) -> list[str]:
         igno = igno if igno else []
-        units: List[str] = []
+        units: list[str] = []
         for basefolder in self.unitfiles.system_folders():
             if not basefolder:
                 continue
@@ -6248,9 +6248,9 @@ class Systemctl:
                     if unit.endswith(unit_type):
                         units.append(unit)
         return units
-    def enabled_target_configured_system_units(self, target: str, unit_type: str = ".service", igno: Optional[List[str]] = None) -> List[str]:
+    def enabled_target_configured_system_units(self, target: str, unit_type: str = ".service", igno: Optional[list[str]] = None) -> list[str]:
         igno = igno if igno else []
-        units: List[str] = []
+        units: list[str] = []
         if TRUE:
             folder = self.default_enablefolder(target)
             if self._root:
@@ -6265,10 +6265,10 @@ class Systemctl:
                     if unit.endswith(unit_type):
                         units.append(unit)
         return units
-    def enabled_target_sysv_units(self, target: str, sysv: str = "S", igno: Optional[List[str]] = None) -> List[str]:
+    def enabled_target_sysv_units(self, target: str, sysv: str = "S", igno: Optional[list[str]] = None) -> list[str]:
         igno = igno if igno else []
-        units: List[str] = []
-        folders: List[str] = []
+        units: list[str] = []
+        folders: list[str] = []
         if target in ["multi-user.target", DefaultUnit]:
             folders += [self.rc3_root_folder()]
         if target in ["graphical.target"]:
@@ -6289,8 +6289,8 @@ class Systemctl:
                         continue # ignore
                     units.append(unit)
         return units
-    def required_target_units(self, target: str, unit_type: str, igno: List[str]) -> List[str]:
-        units: List[str] = []
+    def required_target_units(self, target: str, unit_type: str, igno: list[str]) -> list[str]:
+        units: list[str] = []
         deps = self.unitfiles.get_required_dependencies(target)
         for unit in sorted(deps):
             if self._ignored_unit(unit, igno):
@@ -6324,7 +6324,7 @@ class Systemctl:
             logg.info("init-loop %s", sig)
             self.stop_system_default()
         return not not services
-    def start_target_system(self, target: str, init: int = False) -> List[str]:
+    def start_target_system(self, target: str, init: int = False) -> list[str]:
         services = self.target_default_services(target, "S")
         self.sysinit_status(SubState = "starting")
         self.start_units(services)
@@ -6344,7 +6344,7 @@ class Systemctl:
         services = self.stop_target_system(target)
         logg.info("[%s] system is down", target)
         return not not services
-    def stop_target_system(self, target: str) -> List[str]:
+    def stop_target_system(self, target: str) -> list[str]:
         services = self.target_default_services(target, "K")
         self.sysinit_status(SubState = "stopping")
         self.stop_units(services)
@@ -6445,8 +6445,8 @@ class Systemctl:
         if self._now or self._show_all:
             logg.debug("init services --now --all => no_more_procs")
             self.exit_mode = EXIT_NO_PROCS_LEFT
-        missing: List[str] = []
-        units: List[str] = []
+        missing: list[str] = []
+        units: list[str] = []
         for module in modules:
             matched = self.unitfiles.match_units(to_list(module))
             if not matched:
@@ -6462,7 +6462,7 @@ class Systemctl:
         done = self.start_units(units, init = True)
         logg.info("-- init is done")
         return done # and not missing
-    def restart_failed_units(self, units: List[str], maximum: Optional[int] = None) -> List[str]:
+    def restart_failed_units(self, units: list[str], maximum: Optional[int] = None) -> list[str]:
         """ This function will restart failed units.
         /
         NOTE that with standard settings the LimitBurst implementation has no effect. If
@@ -6551,7 +6551,7 @@ class Systemctl:
         # NOTE: this function is only called from InitLoop when "running"
         # let's check if any of the restart_units has its restartSec expired
         now = time.monotonic()
-        restart_done: List[str] = []
+        restart_done: list[str] = []
         logg.debug("[%s] Restart checking  %s",
                    me, ["%+.3fs" % (t - now) for t in self._restart_failed_units.values()])
         for unit in sorted(self._restart_failed_units):
@@ -6581,7 +6581,7 @@ class Systemctl:
                    me, ["%+.3fs" % (t - now) for t in self._restart_failed_units.values()])
         return restart_done
 
-    def init_loop_until_stop(self, units: List[str]) -> Optional[str]:
+    def init_loop_until_stop(self, units: list[str]) -> Optional[str]:
         """ this is the init-loop - it checks for any zombies to be reaped and
             waits for an interrupt. When a SIGTERM /SIGINT /Control-C signal
             is received then the signal name is returned. Any other signal will
@@ -6756,7 +6756,7 @@ class Systemctl:
     def is_running_unit(self, unit: str) -> bool:
         conf = self.unitfiles.get_conf(unit)
         return self.is_running_unit_from(conf)
-    def pidlist_of(self, pid: Optional[int]) -> List[int]:
+    def pidlist_of(self, pid: Optional[int]) -> list[int]:
         if not pid:
             return []
         pidlist = [pid]
@@ -6789,7 +6789,7 @@ class Systemctl:
         logg.info(" == echo == %s", line)
         return line
     def killall(self, *targets: str) -> bool:
-        mapping: Dict[str, signal.Signals] = {}
+        mapping: dict[str, signal.Signals] = {}
         mapping[":3"] = signal.SIGQUIT
         mapping[":QUIT"] = signal.SIGQUIT
         mapping[":6"] = signal.SIGABRT
@@ -6842,7 +6842,7 @@ class Systemctl:
     def force_ipv4(self) -> None:
         """ only ipv4 localhost in /etc/hosts """
         logg.debug("checking hosts sysconf for '::1 localhost'")
-        lines: List[str] = []
+        lines: list[str] = []
         sysconf_hosts = os_path(self._root, _etc_hosts)
         with open(sysconf_hosts) as f:
             for line in f:
@@ -6858,7 +6858,7 @@ class Systemctl:
     def force_ipv6(self) -> None:
         """ only ipv4 localhost in /etc/hosts """
         logg.debug("checking hosts sysconf for '127.0.0.1 localhost'")
-        lines: List[str] = []
+        lines: list[str] = []
         sysconf_hosts = os_path(self._root, _etc_hosts)
         with open(sysconf_hosts) as f:
             for line in f:
@@ -6871,9 +6871,9 @@ class Systemctl:
         with open(sysconf_hosts, "w") as f:
             for line in lines:
                 f.write(line)
-    def help_list(self, show_all: Optional[int] = None) -> Dict[str, str]:
+    def help_list(self, show_all: Optional[int] = None) -> dict[str, str]:
         show_all = self._show_all if show_all is None else show_all
-        help_docs: Dict[str, str] = {}
+        help_docs: dict[str, str] = {}
         for name in dir(self):
             method = getattr(self, name)
             doctext = getattr(method, "__doc__")
@@ -6886,10 +6886,10 @@ class Systemctl:
                 internal = "__" + name
                 help_docs[internal] = internal + " = " + doctext
         return help_docs
-    def help_modules(self, *args: str) -> List[str]:
+    def help_modules(self, *args: str) -> list[str]:
         """help [command] -- show this help
         """
-        lines: List[str] = []
+        lines: list[str] = []
         okay = True
         prog = os.path.basename(sys.argv[0])
         if not args:
@@ -6925,14 +6925,14 @@ class Systemctl:
         features2 = " +SYSVINIT -UTMP -LIBCRYPTSETUP -GCRYPT -GNUTLS"
         features3 = " -ACL -XZ -LZ4 -SECCOMP -BLKID -ELFUTILS -KMOD -IDN"
         return features1+features2+features3
-    def version_info(self) -> List[str]:
+    def version_info(self) -> list[str]:
         """ version -- show systemd version details and features """
         return [self.systemd_version(), self.systemd_features()]
     def test_float(self) -> float:
         """ return 'Unknown result type' """
         return 0. # "Unknown result type"
 
-def print_begin(argv: List[str], args: List[str]) -> None:
+def print_begin(argv: list[str], args: list[str]) -> None:
     script = os.path.realpath(argv[0])
     system = _user_mode and " --user" or " --system"
     init = INIT_MODE and " --init" or 0
@@ -6941,7 +6941,7 @@ def print_begin(argv: List[str], args: List[str]) -> None:
         logg.warning("begin: the --root=x should have atleast three levels /tmp/test_123/root")
         logg.warning("begin: but --root=%s ", _root)
 
-def print_begin2(args: List[str]) -> None:
+def print_begin2(args: list[str]) -> None:
     logg.debug("======= systemctl.py %s", " ".join(args))
 
 def is_not_ok(result: bool) -> int:
@@ -6958,7 +6958,7 @@ def print_str(result: Optional[str]) -> None:
     result1 = result.split("\n")[0][:-20]
     logg.log(DEBUG_RESULT, "EXEC END '%s...'", result1)
     logg.log(TRACE_RESULT, "     END '%s'", result)
-def print_str_list(result: Union[None, List[str]]) -> None:
+def print_str_list(result: Union[None, list[str]]) -> None:
     if result is None:
         logg.log(TRACE_RESULT, "    END %s", result)
         return
@@ -6968,14 +6968,14 @@ def print_str_list(result: Union[None, List[str]]) -> None:
         shown += 1
     logg.log(DEBUG_RESULT, "EXEC END %i items", shown)
     logg.log(TRACE_RESULT, "     END %s", result)
-def print_str_list_list(result: Union[List[Tuple[str]], List[Tuple[str, str]], List[Tuple[str, str, str]]]) -> None:
+def print_str_list_list(result: Union[list[tuple[str]], list[tuple[str, str]], list[tuple[str, str, str]]]) -> None:
     shown = 0
     for element in result:
         print("\t".join([str(elem) for elem in element]))
         shown += 1
     logg.log(DEBUG_RESULT, "EXEC END %i items", shown)
     logg.log(TRACE_RESULT, "     END %s", result)
-def print_str_dict(result: Union[None, Dict[str, str]]) -> None:
+def print_str_dict(result: Union[None, dict[str, str]]) -> None:
     if result is None:
         logg.log(TRACE_RESULT, "     END %s", result)
         return
